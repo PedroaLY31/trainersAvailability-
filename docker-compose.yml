@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+
+    database:
+        image: mysql:latest
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: trainers_availability
+            MYSQL_USER: trainer
+            MYSQL_PASSWORD: availability
+            MYSQL_ROOT_PASSWORD: availability
+        ports:
+            - "3306:3306"
+        volumes:
+            - db_data:/var/lib/mysql
+
+volumes:
+    db_data:
+
